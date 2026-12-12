@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Folio · An interactive gamebook reader</title>
+    <meta
+      name="description"
+      content="Take a short tour of Folio, a vintage gamebook reader. Follow a choice, roll the dice, and mark your place."
+    />
+    <meta name="theme-color" content="#123932" />
+    <meta property="og:title" content="Folio · An interactive gamebook reader" />
+    <meta
+      property="og:description"
+      content="An illustrated tour of a browser reader for branching stories."
+    />
+    <meta property="og:image" content="https://xanawer.github.io/folio/lighthouse.webp" />
+    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="tour.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img src="mark.svg" width="37" height="37" alt="" />Folio</a>
+      <nav aria-label="Project">
+        <button id="about">About Folio</button>
+        <a href="https://github.com/Xanawer/folio">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <div class="book">
+        <figure>
+          <img
+            src="lighthouse.webp"
+            alt="A traveler lifts a lantern toward a moonlit lighthouse above a cliff."
+            width="1122"
+            height="1402"
+            fetchpriority="high"
+          />
+          <figcaption><i>The Lantern Stair</i></figcaption>
+        </figure>
+        <article aria-label="Interactive tour">
+          <div class="ribbon" aria-hidden="true">✧</div>
+          <section>
+            <div class="kicker">An interactive <br />gamebook reader</div>
+            <h1 tabindex="-1">Folio</h1>
+            <div class="ornament" aria-hidden="true">❦</div>
+            <p>
+              Follow a branching story in the pages of a vintage paperback. You choose the path. Folio keeps
+              track of the dice, your spells, and what you carry.
+            </p>
+            <button class="primary" data-go="1">Take the tour <span>→</span></button>
+          </section>
+          <section hidden>
+            <div class="kicker">Chapter I &nbsp; · &nbsp; Choices</div>
+            <h2 tabindex="-1">Choose a path</h2>
+            <p>In Folio, the printed section numbers are links. Try one in this little example.</p>
+            <blockquote>
+              The lighthouse goes dark. A bell rings below the cliff. Where do you go?
+            </blockquote>
+            <div class="choices">
+              <button data-path="stairs">Climb the stairs <span>§ 12 →</span></button>
+              <button data-path="cove">Explore the cove <span>§ 38 →</span></button>
+            </div>
+          </section>
+          <section hidden>
+            <div class="kicker">Chapter II &nbsp; · &nbsp; Dice</div>
+            <h2 tabindex="-1">Test your luck</h2>
+            <p id="challenge">Will the stairs hold? Roll 8 or less on two dice to pass.</p>
+            <div id="dice" aria-hidden="true"><span></span><span></span></div>
+            <p class="status" id="result" role="status">Folio adds the dice and checks your score.</p>
+            <button class="primary" id="roll">Roll the dice</button>
+            <button class="next" data-go="3">Continue →</button>
+          </section>
+          <section hidden>
+            <div class="kicker">Chapter III &nbsp; · &nbsp; Bookmarks</div>
+            <h2 tabindex="-1">Keep your place</h2>
+            <p>
+              In the reader, the red ribbon saves your page, your equipment, and your scores. Restore a
+              bookmark to try the other path.
+            </p>
+            <p id="snapshot" class="snapshot"></p>
+            <button class="primary" id="mark">Bookmark this page</button>
+            <p class="status" id="saved" role="status">Tour bookmarks last until you reload.</p>
+            <button class="next" data-go="0">↶ &nbsp; Start over</button>
+          </section>
+          <div class="folio" aria-hidden="true">i</div>
+        </article>
+      </div>
+      <nav class="chapters" aria-label="Tour pages">
+        <button data-go="0" aria-current="page">Introduction</button><span>✦</span>
+        <button data-go="1">Choices</button><span>✦</span> <button data-go="2">Dice</button><span>✦</span>
+        <button data-go="3">Bookmarks</button>
+      </nav>
+    </main>
+    <dialog aria-labelledby="about-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <div class="kicker">Project notes</div>
+      <h2 id="about-title">About Folio</h2>
+      <p>
+        Folio is a personal project that turns numbered gamebooks into illustrated, interactive paperbacks.
+        It pairs a Svelte and TypeScript reader with rules written for each edition.
+      </p>
+      <p>
+        The reader runs offline, stores saves in the browser, and can link numbered sections in searchable
+        PDFs. Original scans and full editions stay private.
+      </p>
+      <p>
+        This public tour uses a new illustration and a tiny example written for this page. Use the chapter
+        links or your arrow keys to explore it.
+      </p>
+    </dialog>
+  </body>
+</html>
