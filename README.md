@@ -12,4 +12,4 @@ GitHub Pages serves the root of the `main` branch. Keep the project site separat
 
 ## Credits
 
-The lighthouse frontispiece was generated for this tour using OpenAI image generation. Cinzel, EB Garamond and IM Fell English are bundled under the [SIL Open Font License](fonts/) with their notices.
+The lighthouse frontispiece was generated for this tour using OpenAI image generation. The paper, felt and leather tiles in `textures/` are drawn by a script in the reader's repository and contain no third-party images. Cinzel, EB Garamond and IM Fell English are bundled under the [SIL Open Font License](fonts/) with their notices.

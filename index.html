@@ -32,9 +32,11 @@
         <figure>
           <img
             src="lighthouse.webp"
+            srcset="lighthouse-504.webp 504w, lighthouse.webp 886w"
+            sizes="(max-width: 800px) 168px, 443px"
             alt="A traveler lifts a lantern toward a moonlit lighthouse above a cliff."
-            width="1122"
-            height="1402"
+            width="886"
+            height="1107"
             fetchpriority="high"
           />
           <figcaption><i>The Lantern Stair</i></figcaption>
@@ -67,7 +69,7 @@
             <div class="kicker">Chapter II &nbsp; · &nbsp; Dice</div>
             <h2 tabindex="-1">Test your luck</h2>
             <p id="challenge">Will the stairs hold? Roll 8 or less on two dice to pass.</p>
-            <div id="dice" aria-hidden="true"><span></span><span></span></div>
+            <div id="dice" class="dice" aria-hidden="true"><span></span><span></span></div>
             <p class="status" id="result" role="status">Folio adds the dice and checks your score.</p>
             <button class="primary" id="roll">Roll the dice</button>
             <button class="next" data-go="3">Continue →</button>
